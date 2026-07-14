@@ -7,7 +7,7 @@
 import express from "express";
 import type { Request, Response } from "express";
 import cors from "cors";
-import { PrismaClient } from "@prisma/client";
+import { PrismaClient } from "../generated/prisma";
 
 const app = express();
 const prisma = new PrismaClient();
