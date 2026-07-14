@@ -3,11 +3,12 @@
 // npm install -D typescript tsx @types/express @types/cors @types/node
 // package.json script: "dev": "tsx watch index.ts"
 // Add "type": "module" to package.json
-
+import dotenv from "dotenv";
+dotenv.config({ path: "../.env" });
 import express from "express";
 import type { Request, Response } from "express";
 import cors from "cors";
-import { PrismaClient } from "@prisma/client";
+import { PrismaClient } from "../generated/prisma/index.js";
 
 const app = express();
 const prisma = new PrismaClient();

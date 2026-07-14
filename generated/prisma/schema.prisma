@@ -1,0 +1,55 @@
+// Prisma schema for your "Hogwarts-style" project
+// Run `npx prisma migrate dev --name init` after setting DATABASE_URL
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model House {
+  id        String    @id @default(cuid())
+  name      String    @unique // e.g. "Ravenclaw" (or your renamed version)
+  founder   String?
+  points    Int       @default(0)
+  students  Student[]
+  createdAt DateTime  @default(now())
+}
+
+model Student {
+  id           String      @id @default(cuid())
+  email        String      @unique // used for auth
+  passwordHash String
+  name         String
+  yearLevel    Int         @default(1)
+  house        House?      @relation(fields: [houseId], references: [id])
+  houseId      String?
+  spells       SpellCast[]
+  createdAt    DateTime    @default(now())
+}
+
+model Spell {
+  id          String      @id @default(cuid())
+  name        String      @unique
+  category    String // e.g. "Charm", "Hex", "Transfiguration"
+  difficulty  Int         @default(1) // 1-5
+  description String?
+  casts       SpellCast[]
+}
+
+// Join table: many-to-many between Student and Spell, with extra data (when learned)
+model SpellCast {
+  id           String   @id @default(cuid())
+  student      Student  @relation(fields: [studentId], references: [id])
+  studentId    String
+  spell        Spell    @relation(fields: [spellId], references: [id])
+  spellId      String
+  learnedAt    DateTime @default(now())
+  masteryLevel Int      @default(1) // 1-5, room for later "practice" feature
+
+  @@unique([studentId, spellId]) // a student learns a given spell once
+}
