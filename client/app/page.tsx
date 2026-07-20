@@ -1,5 +1,5 @@
 async function getHouses() {
-  const res = await fetch("http://localhost:4000/api/houses", { cache: "no-store" });
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/houses`, { cache: "no-store" });
   return res.json();
 }
 
