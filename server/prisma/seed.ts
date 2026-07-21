@@ -5,7 +5,7 @@
 // so this is safe to make public later without a rebrand. Swap them for
 // whatever you like — this is just enough to get real data into your tables.
 
-import { PrismaClient } from "@prisma/client";
+import { PrismaClient } from "../generated/prisma/index.js";
 const prisma = new PrismaClient();
 
 async function main() {

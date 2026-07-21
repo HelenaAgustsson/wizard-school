@@ -8,7 +8,7 @@ dotenv.config({ path: "../.env" });
 import express from "express";
 import type { Request, Response } from "express";
 import cors from "cors";
-import { PrismaClient } from "./generated/prisma/index.js";
+import { PrismaClient } from "../generated/prisma/index.js";
 
 const app = express();
 const prisma = new PrismaClient();
